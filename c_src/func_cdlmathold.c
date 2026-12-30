@@ -185,7 +185,7 @@ ex_cdlmathold(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "penetration should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[4], &input4);
+  get_number(env, argv[4], &input4);
 
 out0 = (int *)enif_alloc((inLen) * sizeof(int));
 

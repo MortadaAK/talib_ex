@@ -5,6 +5,40 @@ defmodule TalibEx.FunctionDef do
   def mapping do
     [
       %{
+        name: "ac",
+        doc: "Accelerator/Decelerator Oscillator",
+        target: "TA_AC",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 5,
+            doc: "Period of the fast MA"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 34,
+            doc: "Period of the slow MA"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 5,
+            doc: "Smoothing for the signal line (period length)"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "accbands",
         doc: "Acceleration Bands",
         target: "TA_ACCBANDS",
@@ -18,7 +52,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 20,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [
@@ -68,7 +102,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 3,
-            doc: "Number of period for the fast MA"
+            doc: "Period of the fast MA"
           },
           %{
             name: :slow_period,
@@ -76,7 +110,25 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 10,
-            doc: "Number of period for the slow MA"
+            doc: "Period of the slow MA"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "adr",
+        doc: "Average Day Range",
+        target: "TA_ADR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -95,7 +147,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -114,7 +166,128 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "alligator",
+        doc: "Williams Alligator",
+        target: "TA_ALLIGATOR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :jaw_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 13,
+            doc: "Time period for the jaw line"
+          },
+          %{
+            name: :jaw_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 8,
+            doc: "Bars ahead the jaw line is drawn"
+          },
+          %{
+            name: :teeth_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 8,
+            doc: "Time period for the teeth line"
+          },
+          %{
+            name: :teeth_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 5,
+            doc: "Bars ahead the teeth line is drawn"
+          },
+          %{
+            name: :lips_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 5,
+            doc: "Time period for the lips line"
+          },
+          %{
+            name: :lips_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 3,
+            doc: "Bars ahead the lips line is drawn"
+          }
+        ],
+        outputs: [
+          %{name: :jaw, type: :double_array},
+          %{name: :teeth, type: :double_array},
+          %{name: :lips, type: :double_array}
+        ]
+      },
+      %{
+        name: "alma",
+        doc: "Arnaud Legoux Moving Average",
+        target: "TA_ALMA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 9,
+            doc: "Time period"
+          },
+          %{
+            name: :sigma,
+            type: :double,
+            min: 0.01,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 6.0,
+            doc: "Gaussian width divisor"
+          },
+          %{
+            name: :offset,
+            type: :double,
+            min: 0.0,
+            max: 1.0,
+            default: 0.85,
+            doc: "Position of the peak weight"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "ao",
+        doc: "Awesome Oscillator",
+        target: "TA_AO",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 5,
+            doc: "Period of the fast MA"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 34,
+            doc: "Period of the slow MA"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -129,19 +302,19 @@ defmodule TalibEx.FunctionDef do
             name: :fast_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 12,
-            doc: "Number of period for the fast MA"
+            doc: "Period of the fast MA"
           },
           %{
             name: :slow_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 26,
-            doc: "Number of period for the slow MA"
+            doc: "Period of the slow MA"
           },
-          %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
+          %{name: :ma_type, type: :ma_type, default: :ema, doc: "Type of Moving Average"}
         ],
         outputs: [%{name: :result, type: :double_array}]
       },
@@ -158,7 +331,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [
@@ -179,7 +352,27 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "asi",
+        doc: "Wilder Accumulative Swing Index",
+        target: "TA_ASI",
+        inputs: [
+          %{name: :open, type: :double_array, doc: "Open Price List"},
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :limit_move,
+            type: :double,
+            min: 1.0e-8,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 3.0,
+            doc: "Largest one-bar price move the index is scaled against, in price units"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -212,7 +405,24 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "avgdev",
+        doc: "Average Deviation",
+        target: "TA_AVGDEV",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -230,23 +440,6 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
-        name: "avgdev",
-        doc: "Average Deviation",
-        target: "TA_AVGDEV",
-        inputs: [
-          %{name: :values, type: :double_array},
-          %{
-            name: :time_period,
-            type: :integer,
-            min: 2,
-            max: 100_000,
-            default: 14,
-            doc: "Number of period"
-          }
-        ],
-        outputs: [%{name: :result, type: :double_array}]
-      },
-      %{
         name: "bbands",
         doc: "Bollinger Bands",
         target: "TA_BBANDS",
@@ -256,9 +449,9 @@ defmodule TalibEx.FunctionDef do
             name: :time_period,
             type: :integer,
             min: 2,
-            max: 100_000,
-            default: 5,
-            doc: "Number of period"
+            max: 10000,
+            default: 20,
+            doc: "Time period"
           },
           %{
             name: :nb_dev_up,
@@ -285,6 +478,40 @@ defmodule TalibEx.FunctionDef do
         ]
       },
       %{
+        name: "bbw",
+        doc: "Bollinger BandWidth",
+        target: "TA_BBW",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 20,
+            doc: "Time period"
+          },
+          %{
+            name: :nb_dev_up,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Deviation multiplier for upper band"
+          },
+          %{
+            name: :nb_dev_dn,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Deviation multiplier for lower band"
+          },
+          %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "beta",
         doc: "Beta",
         target: "TA_BETA",
@@ -297,7 +524,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 5,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -328,7 +555,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -371,7 +598,7 @@ defmodule TalibEx.FunctionDef do
       },
       %{
         name: "cdl3linestrike",
-        doc: "Three-Line Strike ",
+        doc: "Three-Line Strike",
         target: "TA_CDL3LINESTRIKE",
         inputs: [
           %{name: :open, type: :double_array, doc: "Open Price List"},
@@ -1122,10 +1349,153 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :integer_array}]
       },
       %{
+        name: "ce",
+        doc: "Chandelier Exit",
+        target: "TA_CE",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 22,
+            doc: "ATR and extreme window"
+          },
+          %{
+            name: :multiplier,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 3.0,
+            doc: "ATR multiplier"
+          }
+        ],
+        outputs: [
+          %{name: :real_long, type: :double_array},
+          %{name: :real_short, type: :double_array}
+        ]
+      },
+      %{
         name: "ceil",
         doc: "Vector Ceil",
         target: "TA_CEIL",
         inputs: [%{name: :values, type: :double_array}],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cg",
+        doc: "Center of Gravity Oscillator",
+        target: "TA_CG",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Number of bars in the window"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "chop",
+        doc: "Choppiness Index",
+        target: "TA_CHOP",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "choptr",
+        doc: "Choppiness Index (True Range Box)",
+        target: "TA_CHOPTR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cksp",
+        doc: "Chande Kroll Stop",
+        target: "TA_CKSP",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "ATR and extreme window"
+          },
+          %{
+            name: :multiplier,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 1.0,
+            doc: "ATR multiplier"
+          },
+          %{
+            name: :stop_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 9,
+            doc: "Stop window"
+          }
+        ],
+        outputs: [
+          %{name: :high_stop, type: :double_array},
+          %{name: :low_stop, type: :double_array}
+        ]
+      },
+      %{
+        name: "cmf",
+        doc: "Chaikin Money Flow",
+        target: "TA_CMF",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Time period"
+          }
+        ],
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
@@ -1140,7 +1510,57 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cmou",
+        doc: "Chande Momentum Oscillator (Unsmoothed)",
+        target: "TA_CMOU",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "coppock",
+        doc: "Coppock Curve",
+        target: "TA_COPPOCK",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :wma_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Smoothing period for the ROC sum"
+          },
+          %{
+            name: :roc1_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 11,
+            doc: "Short rate-of-change period"
+          },
+          %{
+            name: :roc2_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Long rate-of-change period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1158,7 +1578,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1178,6 +1598,104 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
+        name: "cpr",
+        doc: "Central Pivot Range",
+        target: "TA_CPR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"}
+        ],
+        outputs: [
+          %{name: :real_upper_band, type: :double_array},
+          %{name: :real_middle_band, type: :double_array},
+          %{name: :real_lower_band, type: :double_array}
+        ]
+      },
+      %{
+        name: "crsi",
+        doc: "Connors Relative Strength Index",
+        target: "TA_CRSI",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 3,
+            doc: "Time period"
+          },
+          %{
+            name: :streak_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 2,
+            doc: "Time period of the RSI of the up/down streak"
+          },
+          %{
+            name: :rank_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 100,
+            doc: "Number of previous one-bar returns the current one is ranked against"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cti",
+        doc: "Correlation Trend Indicator",
+        target: "TA_CTI",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Number of bars correlated against the ramp"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cumsum",
+        doc: "Cumulative Sum",
+        target: "TA_CUMSUM",
+        inputs: [%{name: :values, type: :double_array}],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "cvi",
+        doc: "Chaikin's Volatility",
+        target: "TA_CVI",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Period of the EMA smoothing the high-low spread"
+          },
+          %{
+            name: :roc_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Number of bars the rate of change reaches back"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "dema",
         doc: "Double Exponential Moving Average",
         target: "TA_DEMA",
@@ -1186,10 +1704,10 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1199,6 +1717,86 @@ defmodule TalibEx.FunctionDef do
         doc: "Vector Arithmetic Div",
         target: "TA_DIV",
         inputs: [%{name: :values0, type: :double_array}, %{name: :values1, type: :double_array}],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "donchian",
+        doc: "Donchian Channels",
+        target: "TA_DONCHIAN",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Time period"
+          }
+        ],
+        outputs: [
+          %{name: :real_upper_band, type: :double_array},
+          %{name: :real_middle_band, type: :double_array},
+          %{name: :real_lower_band, type: :double_array}
+        ]
+      },
+      %{
+        name: "dosc",
+        doc: "Derivative Oscillator",
+        target: "TA_DOSC",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Period of the RSI"
+          },
+          %{
+            name: :first_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 5,
+            doc: "Period of the first smoothing, applied to the RSI"
+          },
+          %{
+            name: :second_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 3,
+            doc: "Period of the second smoothing, applied to the first"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 9,
+            doc: "Period of the simple average subtracted from the smoothed line"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "dpo",
+        doc: "Detrended Price Oscillator",
+        target: "TA_DPO",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Time period"
+          }
+        ],
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
@@ -1215,7 +1813,25 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "efi",
+        doc: "Elder's Force Index",
+        target: "TA_EFI",
+        inputs: [
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 13,
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1229,13 +1845,79 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "emv",
+        doc: "Arms Ease of Movement",
+        target: "TA_EMV",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Bars in the SMA of the one-bar values (1 = unsmoothed)"
+          },
+          %{
+            name: :volume_divisor,
+            type: :double,
+            min: 1.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 10000.0,
+            doc: "Volume is divided by this before forming the box ratio"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "er",
+        doc: "Kaufman Efficiency Ratio",
+        target: "TA_ER",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Number of one-bar changes in the path sum"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "eri",
+        doc: "Elder Ray Index (Bull Power / Bear Power)",
+        target: "TA_ERI",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 13,
+            doc: "Number of bars in the EMA of close"
+          }
+        ],
+        outputs: [
+          %{name: :bull_power, type: :double_array},
+          %{name: :bear_power, type: :double_array}
+        ]
       },
       %{
         name: "exp",
@@ -1245,10 +1927,185 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
+        name: "fisher",
+        doc: "Fisher Transform",
+        target: "TA_FISHER",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :fisher, type: :double_array}, %{name: :trigger, type: :double_array}]
+      },
+      %{
         name: "floor",
         doc: "Vector Floor",
         target: "TA_FLOOR",
         inputs: [%{name: :values, type: :double_array}],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "fosc",
+        doc: "Forecast Oscillator",
+        target: "TA_FOSC",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 5,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "fractal",
+        doc: "Williams Fractal",
+        target: "TA_FRACTAL",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :left_bars,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 2,
+            doc: "Number of bars required to be lower/higher before the pivot"
+          },
+          %{
+            name: :right_bars,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 2,
+            doc: "Number of bars required to be lower/higher after the pivot"
+          }
+        ],
+        outputs: [
+          %{name: :swing_high, type: :integer_array},
+          %{name: :swing_low, type: :integer_array}
+        ]
+      },
+      %{
+        name: "frama",
+        doc: "Fractal Adaptive Moving Average",
+        target: "TA_FRAMA",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 16,
+            doc:
+              "Number of bars, even; the window is split into two halves of optInTimePeriod/2 bars"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "gator",
+        doc: "Gator Oscillator",
+        target: "TA_GATOR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :jaw_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 13,
+            doc: "Time period for the jaw line"
+          },
+          %{
+            name: :jaw_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 8,
+            doc: "Bars ahead the jaw line is drawn"
+          },
+          %{
+            name: :teeth_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 8,
+            doc: "Time period for the teeth line"
+          },
+          %{
+            name: :teeth_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 5,
+            doc: "Bars ahead the teeth line is drawn"
+          },
+          %{
+            name: :lips_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 5,
+            doc: "Time period for the lips line"
+          },
+          %{
+            name: :lips_shift,
+            type: :integer,
+            min: 0,
+            max: 100_000,
+            default: 3,
+            doc: "Bars ahead the lips line is drawn"
+          }
+        ],
+        outputs: [%{name: :upper, type: :double_array}, %{name: :lower, type: :double_array}]
+      },
+      %{
+        name: "ha",
+        doc: "Heikin-Ashi Candles",
+        target: "TA_HA",
+        inputs: [
+          %{name: :open, type: :double_array, doc: "Open Price List"},
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"}
+        ],
+        outputs: [
+          %{name: :ha_open, type: :double_array},
+          %{name: :ha_high, type: :double_array},
+          %{name: :ha_low, type: :double_array},
+          %{name: :ha_close, type: :double_array}
+        ]
+      },
+      %{
+        name: "hma",
+        doc: "Hull Moving Average",
+        target: "TA_HMA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 20,
+            doc: "Time period"
+          }
+        ],
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
@@ -1297,6 +2154,56 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :integer_array}]
       },
       %{
+        name: "ibs",
+        doc: "Internal Bar Strength",
+        target: "TA_IBS",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "ichimoku",
+        doc: "Ichimoku Kinko Hyo",
+        target: "TA_ICHIMOKU",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :tenkan_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 9,
+            doc: "Period of the conversion line"
+          },
+          %{
+            name: :kijun_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 26,
+            doc: "Period of the base line, and the forward shift of the two spans"
+          },
+          %{
+            name: :senkou_b_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 52,
+            doc: "Period of the second leading span"
+          }
+        ],
+        outputs: [
+          %{name: :tenkan_sen, type: :double_array},
+          %{name: :kijun_sen, type: :double_array},
+          %{name: :senkou_span_a, type: :double_array},
+          %{name: :senkou_span_b, type: :double_array}
+        ]
+      },
+      %{
         name: "imi",
         doc: "Intraday Momentum Index",
         target: "TA_IMI",
@@ -1309,7 +2216,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1323,13 +2230,330 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "kc",
+        doc: "Keltner Channels",
+        target: "TA_KC",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Time period for the typical price moving average"
+          },
+          %{
+            name: :atr_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Time period for the Average True Range"
+          },
+          %{
+            name: :nb_dev,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Multiplier applied to the Average True Range"
+          }
+        ],
+        outputs: [
+          %{name: :real_upper_band, type: :double_array},
+          %{name: :real_middle_band, type: :double_array},
+          %{name: :real_lower_band, type: :double_array}
+        ]
+      },
+      %{
+        name: "kdj",
+        doc: "KDJ Stochastic",
+        target: "TA_KDJ",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :fast_k_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 9,
+            doc: "Time period for building the Fast-K line"
+          },
+          %{
+            name: :slow_k_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 3,
+            doc: "Smoothing for making the Slow-K line. Usually set to 3"
+          },
+          %{
+            name: :slow_k_ma_type,
+            type: :ma_type,
+            default: :rma,
+            doc: "Type of Moving Average for Slow-K"
+          },
+          %{
+            name: :slow_d_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 3,
+            doc: "Smoothing for making the Slow-D line"
+          },
+          %{
+            name: :slow_d_ma_type,
+            type: :ma_type,
+            default: :rma,
+            doc: "Type of Moving Average for Slow-D"
+          }
+        ],
+        outputs: [
+          %{name: :k, type: :double_array},
+          %{name: :d, type: :double_array},
+          %{name: :j, type: :double_array}
+        ]
+      },
+      %{
+        name: "kst",
+        doc: "Know Sure Thing (Pring)",
+        target: "TA_KST",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :roc1_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Rate-of-change period of leg 1"
+          },
+          %{
+            name: :roc2_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 15,
+            doc: "Rate-of-change period of leg 2"
+          },
+          %{
+            name: :roc3_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 20,
+            doc: "Rate-of-change period of leg 3"
+          },
+          %{
+            name: :roc4_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 30,
+            doc: "Rate-of-change period of leg 4"
+          },
+          %{
+            name: :sma1_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Smoothing period of leg 1"
+          },
+          %{
+            name: :sma2_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Smoothing period of leg 2"
+          },
+          %{
+            name: :sma3_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Smoothing period of leg 3"
+          },
+          %{
+            name: :sma4_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 15,
+            doc: "Smoothing period of leg 4"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 9,
+            doc: "Smoothing period of the signal line"
+          }
+        ],
+        outputs: [%{name: :kst, type: :double_array}, %{name: :kst_signal, type: :double_array}]
+      },
+      %{
+        name: "kstext",
+        doc: "Know Sure Thing with controllable MA type",
+        target: "TA_KSTEXT",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :roc1_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Rate-of-change period of leg 1"
+          },
+          %{
+            name: :roc2_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 15,
+            doc: "Rate-of-change period of leg 2"
+          },
+          %{
+            name: :roc3_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 20,
+            doc: "Rate-of-change period of leg 3"
+          },
+          %{
+            name: :roc4_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 30,
+            doc: "Rate-of-change period of leg 4"
+          },
+          %{
+            name: :ma1_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 10,
+            doc: "Smoothing period of leg 1"
+          },
+          %{
+            name: :ma2_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 10,
+            doc: "Smoothing period of leg 2"
+          },
+          %{
+            name: :ma3_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 10,
+            doc: "Smoothing period of leg 3"
+          },
+          %{
+            name: :ma4_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 15,
+            doc: "Smoothing period of leg 4"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 9,
+            doc: "Smoothing period of the signal line"
+          },
+          %{
+            name: :rocma_type,
+            type: :ma_type,
+            default: :sma,
+            doc: "Type of Moving Average smoothing the four legs"
+          },
+          %{
+            name: :signal_ma_type,
+            type: :ma_type,
+            default: :sma,
+            doc: "Type of Moving Average for signal line"
+          }
+        ],
+        outputs: [%{name: :kst, type: :double_array}, %{name: :kst_signal, type: :double_array}]
+      },
+      %{
+        name: "kurtosis",
+        doc: "Rolling Excess Kurtosis",
+        target: "TA_KURTOSIS",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 4,
+            max: 10000,
+            default: 30,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "kvo",
+        doc: "Klinger Volume Oscillator",
+        target: "TA_KVO",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 34,
+            doc: "Period of the faster smoothing of the volume force"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 55,
+            doc: "Period of the slower smoothing of the volume force"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 13,
+            doc: "Smoothing for the trigger line"
+          }
+        ],
+        outputs: [%{name: :kvo, type: :double_array}, %{name: :kvo_signal, type: :double_array}]
       },
       %{
         name: "linearreg",
@@ -1343,7 +2567,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1360,7 +2584,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1377,7 +2601,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1394,7 +2618,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1423,9 +2647,9 @@ defmodule TalibEx.FunctionDef do
             name: :time_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           },
           %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
         ],
@@ -1443,7 +2667,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 12,
-            doc: "Number of period for the fast MA"
+            doc: "Period of the fast MA"
           },
           %{
             name: :slow_period,
@@ -1451,7 +2675,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 26,
-            doc: "Number of period for the slow MA"
+            doc: "Period of the slow MA"
           },
           %{
             name: :signal_period,
@@ -1459,7 +2683,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 9,
-            doc: "Smoothing for the signal line (nb of period)"
+            doc: "Smoothing for the signal line (period length)"
           }
         ],
         outputs: [
@@ -1478,9 +2702,9 @@ defmodule TalibEx.FunctionDef do
             name: :fast_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 12,
-            doc: "Number of period for the fast MA"
+            doc: "Period of the fast MA"
           },
           %{
             name: :fast_ma_type,
@@ -1492,9 +2716,9 @@ defmodule TalibEx.FunctionDef do
             name: :slow_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 26,
-            doc: "Number of period for the slow MA"
+            doc: "Period of the slow MA"
           },
           %{
             name: :slow_ma_type,
@@ -1506,9 +2730,9 @@ defmodule TalibEx.FunctionDef do
             name: :signal_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 9,
-            doc: "Smoothing for the signal line (nb of period)"
+            doc: "Smoothing for the signal line (period length)"
           },
           %{
             name: :signal_ma_type,
@@ -1535,13 +2759,90 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 9,
-            doc: "Smoothing for the signal line (nb of period)"
+            doc: "Smoothing for the signal line (period length)"
           }
         ],
         outputs: [
           %{name: :macd, type: :double_array},
           %{name: :macd_signal, type: :double_array},
           %{name: :macd_hist, type: :double_array}
+        ]
+      },
+      %{
+        name: "macdv",
+        doc: "MACD-V, Volatility Normalised Momentum",
+        target: "TA_MACDV",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 12,
+            doc: "Period of the fast MA"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 26,
+            doc: "Period of the slow MA and of the ATR"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 9,
+            doc: "Smoothing for the signal line (period length)"
+          }
+        ],
+        outputs: [
+          %{name: :macdv, type: :double_array},
+          %{name: :macdv_signal, type: :double_array},
+          %{name: :macdv_hist, type: :double_array}
+        ]
+      },
+      %{
+        name: "maenv",
+        doc: "Moving Average Envelope",
+        target: "TA_MAENV",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 20,
+            doc: "Time period"
+          },
+          %{
+            name: :percent_up,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 10.0,
+            doc: "Percent of the moving average added to form the upper band"
+          },
+          %{
+            name: :percent_dn,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 10.0,
+            doc: "Percent of the moving average subtracted to form the lower band"
+          },
+          %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
+        ],
+        outputs: [
+          %{name: :real_upper_band, type: :double_array},
+          %{name: :real_middle_band, type: :double_array},
+          %{name: :real_lower_band, type: :double_array}
         ]
       },
       %{
@@ -1570,6 +2871,43 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :mama, type: :double_array}, %{name: :fama, type: :double_array}]
       },
       %{
+        name: "marketfi",
+        doc: "Market Facilitation Index",
+        target: "TA_MARKETFI",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "massi",
+        doc: "Mass Index",
+        target: "TA_MASSI",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 9,
+            doc: "Period of both exponential averages of the high-low range"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 25,
+            doc: "Number of bars the ratio is summed over"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "mavp",
         doc: "Moving average with variable period",
         target: "TA_MAVP",
@@ -1579,16 +2917,16 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :min_period,
             type: :integer,
-            min: 2,
-            max: 100_000,
+            min: 1,
+            max: 10000,
             default: 2,
             doc: "Value less than minimum will be changed to Minimum period"
           },
           %{
             name: :max_period,
             type: :integer,
-            min: 2,
-            max: 100_000,
+            min: 1,
+            max: 10000,
             default: 30,
             doc: "Value higher than maximum will be changed to Maximum period"
           },
@@ -1608,7 +2946,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1625,10 +2963,44 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :integer_array}]
+      },
+      %{
+        name: "mcgd",
+        doc: "McGinley Dynamic",
+        target: "TA_MCGD",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 14,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "median",
+        doc: "Rolling Median",
+        target: "TA_MEDIAN",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 30,
+            doc: "Number of bars in the window"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
       },
       %{
         name: "medprice",
@@ -1655,7 +3027,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1672,7 +3044,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1690,7 +3062,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1707,7 +3079,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1724,7 +3096,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :integer_array}]
@@ -1741,7 +3113,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :min, type: :double_array}, %{name: :max, type: :double_array}]
@@ -1758,7 +3130,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [
@@ -1780,7 +3152,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1798,7 +3170,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1815,7 +3187,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 10,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1841,8 +3213,18 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "nvi",
+        doc: "Negative Volume Index",
+        target: "TA_NVI",
+        inputs: [
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"}
         ],
         outputs: [%{name: :result, type: :double_array}]
       },
@@ -1853,6 +3235,82 @@ defmodule TalibEx.FunctionDef do
         inputs: [
           %{name: :values, type: :double_array},
           %{name: :volume, type: :double_array, doc: "Volume List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "percentb",
+        doc: "Bollinger Bands %B",
+        target: "TA_PERCENTB",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 20,
+            doc: "Time period"
+          },
+          %{
+            name: :nb_dev_up,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Deviation multiplier for upper band"
+          },
+          %{
+            name: :nb_dev_dn,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Deviation multiplier for lower band"
+          },
+          %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "percentile",
+        doc: "Percentile (nearest rank)",
+        target: "TA_PERCENTILE",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 100,
+            doc: "Number of bars in the window"
+          },
+          %{
+            name: :percentile,
+            type: :double,
+            min: 0.0,
+            max: 100.0,
+            default: 50.0,
+            doc: "Percentile to report"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "percentrank",
+        doc: "Percent Rank",
+        target: "TA_PERCENTRANK",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 100,
+            doc: "Time period"
+          }
         ],
         outputs: [%{name: :result, type: :double_array}]
       },
@@ -1870,7 +3328,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1888,7 +3346,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1903,19 +3361,144 @@ defmodule TalibEx.FunctionDef do
             name: :fast_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 12,
-            doc: "Number of period for the fast MA"
+            doc: "Period of the fast MA"
           },
           %{
             name: :slow_period,
             type: :integer,
             min: 2,
-            max: 100_000,
+            max: 10000,
             default: 26,
-            doc: "Number of period for the slow MA"
+            doc: "Period of the slow MA"
           },
-          %{name: :ma_type, type: :ma_type, default: :sma, doc: "Type of Moving Average"}
+          %{name: :ma_type, type: :ma_type, default: :ema, doc: "Type of Moving Average"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "pso",
+        doc: "Premier Stochastic Oscillator",
+        target: "TA_PSO",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :fast_k_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 8,
+            doc: "Time period for building the Fast-K line"
+          },
+          %{
+            name: :ema_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 5,
+            doc: "Period of each of the two smoothing passes"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "psy",
+        doc: "Psychological Line",
+        target: "TA_PSY",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 12,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "pvi",
+        doc: "Positive Volume Index",
+        target: "TA_PVI",
+        inputs: [
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "pvo",
+        doc: "Percentage Volume Oscillator",
+        target: "TA_PVO",
+        inputs: [
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 12,
+            doc: "Period of the fast MA"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 26,
+            doc: "Period of the slow MA"
+          },
+          %{name: :ma_type, type: :ma_type, default: :ema, doc: "Type of Moving Average"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "pvt",
+        doc: "Price Volume Trend",
+        target: "TA_PVT",
+        inputs: [
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "qstick",
+        doc: "Qstick",
+        target: "TA_QSTICK",
+        inputs: [
+          %{name: :open, type: :double_array, doc: "Open Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "rma",
+        doc: "Wilder's Smoothed Moving Average",
+        target: "TA_RMA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 30,
+            doc: "Time period"
+          }
         ],
         outputs: [%{name: :result, type: :double_array}]
       },
@@ -1931,7 +3514,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 10,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1948,7 +3531,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 10,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1965,7 +3548,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 10,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1982,7 +3565,35 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 10,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "rogerssatchell",
+        doc: "Rogers-Satchell Volatility",
+        target: "TA_ROGERSSATCHELL",
+        inputs: [
+          %{name: :open, type: :double_array, doc: "Open Price List"},
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 10,
+            doc: "Number of bars in the window"
+          },
+          %{
+            name: :annualization,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 252.0,
+            doc: "Periods per year; 1 leaves the per-bar figure"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -1999,7 +3610,75 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "rvi",
+        doc: "Relative Volatility Index",
+        target: "TA_RVI",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Time period of the Wilder smoothing applied to both legs"
+          },
+          %{
+            name: :std_dev_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Time period of the standard deviation"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "rvir",
+        doc: "Relative Volatility Index, refined high/low form",
+        target: "TA_RVIR",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Time period of the Wilder smoothing applied to both indices"
+          },
+          %{
+            name: :std_dev_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Time period of the standard deviation"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "rvol",
+        doc: "Relative Volume",
+        target: "TA_RVOL",
+        inputs: [
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 20,
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2105,6 +3784,59 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
+        name: "sharpe",
+        doc: "Rolling Sharpe Ratio",
+        target: "TA_SHARPE",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Number of returns in the window"
+          },
+          %{
+            name: :risk_free_rate,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 0.0,
+            doc: "Risk-free return per bar"
+          },
+          %{
+            name: :annualization,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 252.0,
+            doc: "Bars per year"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "si",
+        doc: "Wilder Swing Index",
+        target: "TA_SI",
+        inputs: [
+          %{name: :open, type: :double_array, doc: "Open Price List"},
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :limit_move,
+            type: :double,
+            min: 1.0e-8,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 3.0,
+            doc: "Largest one-bar price move the index is scaled against, in price units"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "sin",
         doc: "Vector Trigonometric Sin",
         target: "TA_SIN",
@@ -2119,6 +3851,23 @@ defmodule TalibEx.FunctionDef do
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
+        name: "skew",
+        doc: "Rolling Skewness",
+        target: "TA_SKEW",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 3,
+            max: 100_000,
+            default: 30,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
         name: "sma",
         doc: "Simple Moving Average",
         target: "TA_SMA",
@@ -2127,10 +3876,86 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "smi",
+        doc: "Stochastic Momentum Index",
+        target: "TA_SMI",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 13,
+            doc: "Period of the high/low range"
+          },
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 2,
+            doc: "Period of the second smoothing, applied to the first"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 25,
+            doc: "Period of the first smoothing, applied to the raw momentum"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 9,
+            doc: "Smoothing for the signal line (period length)"
+          }
+        ],
+        outputs: [%{name: :smi, type: :double_array}, %{name: :smi_signal, type: :double_array}]
+      },
+      %{
+        name: "sortino",
+        doc: "Rolling Sortino Ratio",
+        target: "TA_SORTINO",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Number of returns in the window"
+          },
+          %{
+            name: :mar,
+            type: :double,
+            min: -30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 0.0,
+            doc: "Minimum acceptable return per bar"
+          },
+          %{
+            name: :annualization,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 252.0,
+            doc: "Bars per year"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2140,6 +3965,118 @@ defmodule TalibEx.FunctionDef do
         doc: "Vector Square Root",
         target: "TA_SQRT",
         inputs: [%{name: :values, type: :double_array}],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "sqzmom",
+        doc: "Squeeze Momentum and Level",
+        target: "TA_SQZMOM",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :bb_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Period of the Bollinger Bands"
+          },
+          %{
+            name: :nb_dev,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Deviation multiplier for both Bollinger Bands"
+          },
+          %{
+            name: :kc_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 20,
+            doc: "Period of the Keltner Channel, and of the momentum regression"
+          },
+          %{
+            name: :factor_wide,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 2.0,
+            doc: "Keltner width for the widest compression test"
+          },
+          %{
+            name: :factor_normal,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 1.5,
+            doc: "Keltner width for the classic squeeze test"
+          },
+          %{
+            name: :factor_narrow,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 1.0,
+            doc: "Keltner width for the tightest compression test"
+          }
+        ],
+        outputs: [
+          %{name: :momentum, type: :double_array},
+          %{name: :squeeze, type: :integer_array}
+        ]
+      },
+      %{
+        name: "ssf",
+        doc: "Ehlers SuperSmoother Filter",
+        target: "TA_SSF",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 10000,
+            default: 10,
+            doc: "Critical period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "stc",
+        doc: "Schaff Trend Cycle",
+        target: "TA_STC",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :fast_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 23,
+            doc: "Period of the fast EMA"
+          },
+          %{
+            name: :slow_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 50,
+            doc: "Period of the slow EMA"
+          },
+          %{
+            name: :cycle_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Window of both stochastic stages"
+          }
+        ],
         outputs: [%{name: :result, type: :double_array}]
       },
       %{
@@ -2154,7 +4091,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 5,
-            doc: "Number of period"
+            doc: "Time period"
           },
           %{
             name: :nb_dev,
@@ -2187,7 +4124,7 @@ defmodule TalibEx.FunctionDef do
             name: :slow_k_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 3,
             doc: "Smoothing for making the Slow-K line. Usually set to 3"
           },
@@ -2201,7 +4138,7 @@ defmodule TalibEx.FunctionDef do
             name: :slow_d_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 3,
             doc: "Smoothing for making the Slow-D line"
           },
@@ -2234,7 +4171,7 @@ defmodule TalibEx.FunctionDef do
             name: :fast_d_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 3,
             doc: "Smoothing for making the Fast-D line. Usually set to 3"
           },
@@ -2259,7 +4196,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           },
           %{
             name: :fast_k_period,
@@ -2273,7 +4210,7 @@ defmodule TalibEx.FunctionDef do
             name: :fast_d_period,
             type: :integer,
             min: 1,
-            max: 100_000,
+            max: 10000,
             default: 3,
             doc: "Smoothing for making the Fast-D line. Usually set to 3"
           },
@@ -2305,7 +4242,130 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "supertrend",
+        doc: "SuperTrend",
+        target: "TA_SUPERTREND",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Time period for the Average True Range"
+          },
+          %{
+            name: :multiplier,
+            type: :double,
+            min: 0.0,
+            max: 30_000_000_000_000_002_158_062_836_758_597_337_088.0,
+            default: 3.0,
+            doc: "ATR multiplier for band width"
+          }
+        ],
+        outputs: [
+          %{name: :supertrend, type: :double_array},
+          %{name: :trend, type: :integer_array}
+        ]
+      },
+      %{
+        name: "swak_2php",
+        doc: "Swiss Army Knife - Two-Pole High-Pass Filter",
+        target: "TA_SWAK_2PHP",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 20,
+            doc: "Cutoff period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "swak_bp",
+        doc: "Swiss Army Knife - Band-Pass Filter",
+        target: "TA_SWAK_BP",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 5,
+            max: 2000,
+            default: 20,
+            doc: "Center period"
+          },
+          %{
+            name: :delta,
+            type: :double,
+            min: 0.05,
+            max: 0.5,
+            default: 0.1,
+            doc: "Half-bandwidth as a fraction of the center period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "swak_butter",
+        doc: "Swiss Army Knife - Butterworth Filter",
+        target: "TA_SWAK_BUTTER",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 20,
+            doc: "Cutoff period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "swak_gauss",
+        doc: "Swiss Army Knife - Gaussian Filter",
+        target: "TA_SWAK_GAUSS",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 20,
+            doc: "Cutoff period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "swak_hp",
+        doc: "Swiss Army Knife - High-Pass Filter",
+        target: "TA_SWAK_HP",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 5,
+            max: 100_000,
+            default: 20,
+            doc: "Cutoff period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2319,10 +4379,10 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 5,
-            doc: "Number of period"
+            doc: "Time period"
           },
           %{
             name: :v_factor,
@@ -2358,10 +4418,10 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2386,10 +4446,10 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2406,7 +4466,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2423,7 +4483,32 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "tsi",
+        doc: "True Strength Index",
+        target: "TA_TSI",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :first_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 25,
+            doc: "Period of the first smoothing, applied to the raw momentum"
+          },
+          %{
+            name: :second_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 13,
+            doc: "Period of the second smoothing, applied to the first"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2436,6 +4521,40 @@ defmodule TalibEx.FunctionDef do
           %{name: :high, type: :double_array, doc: "High Price List"},
           %{name: :low, type: :double_array, doc: "Low Price List"},
           %{name: :close, type: :double_array, doc: "Close Price List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "ulcer",
+        doc: "Ulcer Index",
+        target: "TA_ULCER",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 14,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "ulcer_roll",
+        doc: "Ulcer Index, rolling high",
+        target: "TA_ULCER_ROLL",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 10000,
+            default: 14,
+            doc: "Time period"
+          }
         ],
         outputs: [%{name: :result, type: :double_array}]
       },
@@ -2486,7 +4605,7 @@ defmodule TalibEx.FunctionDef do
             min: 1,
             max: 100_000,
             default: 5,
-            doc: "Number of period"
+            doc: "Time period"
           },
           %{
             name: :nb_dev,
@@ -2498,6 +4617,143 @@ defmodule TalibEx.FunctionDef do
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "vhf",
+        doc: "Vertical Horizontal Filter",
+        target: "TA_VHF",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 28,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "vidya",
+        doc: "Variable Index Dynamic Average",
+        target: "TA_VIDYA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 12,
+            doc: "EMA-equivalent smoothing period, alpha = 2/(n+1)"
+          },
+          %{
+            name: :cmo_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 9,
+            doc: "Period of the unsmoothed CMO that scales alpha"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "vortex",
+        doc: "Vortex Indicator",
+        target: "TA_VORTEX",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 14,
+            doc: "Number of bars in the rolling sums"
+          }
+        ],
+        outputs: [%{name: :plus_vi, type: :double_array}, %{name: :minus_vi, type: :double_array}]
+      },
+      %{
+        name: "vwap",
+        doc: "Volume Weighted Average Price",
+        target: "TA_VWAP",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{name: :volume, type: :double_array, doc: "Volume List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "vwma",
+        doc: "Volume Weighted Moving Average",
+        target: "TA_VWMA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{name: :volume, type: :double_array, doc: "Volume List"},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 30,
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "wad",
+        doc: "Williams' Accumulation/Distribution",
+        target: "TA_WAD",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"}
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "wavetrend",
+        doc: "WaveTrend Oscillator",
+        target: "TA_WAVETREND",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{name: :close, type: :double_array, doc: "Close Price List"},
+          %{
+            name: :channel_period,
+            type: :integer,
+            min: 2,
+            max: 100_000,
+            default: 10,
+            doc: "Period of the price channel, used by both the average and the deviation"
+          },
+          %{
+            name: :average_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 21,
+            doc: "Smoothing for the oscillator line"
+          },
+          %{
+            name: :signal_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 4,
+            doc: "Simple average of the oscillator line, making the signal line"
+          }
+        ],
+        outputs: [%{name: :wt1, type: :double_array}, %{name: :wt2, type: :double_array}]
       },
       %{
         name: "wclprice",
@@ -2524,7 +4780,7 @@ defmodule TalibEx.FunctionDef do
             min: 2,
             max: 100_000,
             default: 14,
-            doc: "Number of period"
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]
@@ -2538,10 +4794,57 @@ defmodule TalibEx.FunctionDef do
           %{
             name: :time_period,
             type: :integer,
-            min: 2,
+            min: 1,
             max: 100_000,
             default: 30,
-            doc: "Number of period"
+            doc: "Time period"
+          }
+        ],
+        outputs: [%{name: :result, type: :double_array}]
+      },
+      %{
+        name: "zigzag",
+        doc: "Zig Zag",
+        target: "TA_ZIGZAG",
+        inputs: [
+          %{name: :high, type: :double_array, doc: "High Price List"},
+          %{name: :low, type: :double_array, doc: "Low Price List"},
+          %{
+            name: :sensitivity,
+            type: :double,
+            min: 0.0,
+            max: 100.0,
+            default: 5.0,
+            doc: "Minimum move away from the current extreme that reverses the leg, in percent"
+          },
+          %{
+            name: :min_trend_length,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 1,
+            doc: "Minimum number of bars between two pivots"
+          }
+        ],
+        outputs: [
+          %{name: :zig_zag, type: :double_array},
+          %{name: :trend, type: :integer_array},
+          %{name: :pivot_idx, type: :integer_array}
+        ]
+      },
+      %{
+        name: "zlema",
+        doc: "Zero-Lag Exponential Moving Average",
+        target: "TA_ZLEMA",
+        inputs: [
+          %{name: :values, type: :double_array},
+          %{
+            name: :time_period,
+            type: :integer,
+            min: 1,
+            max: 100_000,
+            default: 30,
+            doc: "Time period"
           }
         ],
         outputs: [%{name: :result, type: :double_array}]

@@ -13,6 +13,22 @@ ERL_NIF_TERM make_atom(ErlNifEnv *env, const char *name)
     return enif_make_atom(env, name);
 }
 
+int get_number(ErlNifEnv *env, ERL_NIF_TERM term, double *value)
+{
+    ErlNifSInt64 integer;
+
+    if (enif_get_double(env, term, value))
+        return 1;
+
+    if (enif_get_int64(env, term, &integer))
+    {
+        *value = (double)integer;
+        return 1;
+    }
+
+    return 0;
+}
+
 double *
 construct_array_from_list(ErlNifEnv *env, ERL_NIF_TERM opts, unsigned *len)
 {
@@ -151,6 +167,42 @@ void load_moving_average_type(ERL_NIF_TERM arg, talib_st *atoms, TA_MAType *type
     if (arg == atoms->atom_t3)
     {
         *type = TA_MAType_T3;
+        return;
+    }
+
+    if (arg == atoms->atom_hma)
+    {
+        *type = TA_MAType_HMA;
+        return;
+    }
+
+    if (arg == atoms->atom_zlema)
+    {
+        *type = TA_MAType_ZLEMA;
+        return;
+    }
+
+    if (arg == atoms->atom_rma)
+    {
+        *type = TA_MAType_RMA;
+        return;
+    }
+
+    if (arg == atoms->atom_vidya)
+    {
+        *type = TA_MAType_VIDYA;
+        return;
+    }
+
+    if (arg == atoms->atom_alma)
+    {
+        *type = TA_MAType_ALMA;
+        return;
+    }
+
+    if (arg == atoms->atom_ssf)
+    {
+        *type = TA_MAType_SSF;
         return;
     }
 

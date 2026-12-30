@@ -182,19 +182,22 @@ defmodule TalibExTest do
 
   describe "acos/1" do
     test "should return a list" do
-      assert {:ok,
-              [
-                0.0,
-                1.0471975511965979,
-                0.0,
-                1.0471975511965979,
-                1.369438406004566,
-                1.2661036727794992,
-                1.0471975511965979,
-                0.6435011087932843,
-                0.45102681179626236,
-                1.0471975511965979
-              ]} = TalibEx.acos(values: [1, 0.5, 1, 0.5, 0.2, 0.3, 0.5, 0.8, 0.9, 0.5])
+      assert_close(
+        {:ok,
+         [
+           0.0,
+           1.0471975511965979,
+           0.0,
+           1.0471975511965979,
+           1.369438406004566,
+           1.2661036727794992,
+           1.0471975511965979,
+           0.6435011087932843,
+           0.45102681179626236,
+           1.0471975511965979
+         ]},
+        TalibEx.acos(values: [1, 0.5, 1, 0.5, 0.2, 0.3, 0.5, 0.8, 0.9, 0.5])
+      )
     end
   end
 
@@ -255,44 +258,47 @@ defmodule TalibExTest do
 
   describe "adosc/1" do
     test "should return a list" do
-      assert {
-               :ok,
-               [
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 28_699_342.635970443,
-                 23_616_741.17131853,
-                 20_502_870.027594402,
-                 21_074_165.247332826,
-                 23_499_118.00431408,
-                 28_299_647.107428387,
-                 28_601_455.323854238,
-                 32_702_359.3902051,
-                 38_471_724.142064676
-               ]
-             } = TalibEx.adosc([{:fast_period, 10}, {:slow_period, 25} | @ohlcv])
+      assert_close(
+        {
+          :ok,
+          [
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            28_699_342.635970443,
+            23_616_741.17131853,
+            20_502_870.027594402,
+            21_074_165.247332826,
+            23_499_118.00431408,
+            28_299_647.107428387,
+            28_601_455.323854238,
+            32_702_359.3902051,
+            38_471_724.142064676
+          ]
+        },
+        TalibEx.adosc([{:fast_period, 10}, {:slow_period, 25} | @ohlcv])
+      )
     end
   end
 
@@ -390,7 +396,7 @@ defmodule TalibExTest do
                    values: Enum.to_list(1..10),
                    fast_period: 10,
                    slow_period: 25,
-                   moving_average_type: mvt
+                   ma_type: mvt
                  )
       end
     end
@@ -424,8 +430,10 @@ defmodule TalibExTest do
 
   describe "atan/1" do
     test "should return a list" do
-      assert {:ok, [1.5607966601082315, 1.560895660206908, 1.5609927193156006]} =
-               TalibEx.atan(values: Enum.to_list(100..102))
+      assert_close(
+        {:ok, [1.5607966601082315, 1.560895660206908, 1.5609927193156006]},
+        TalibEx.atan(values: Enum.to_list(100..102))
+      )
     end
   end
 
@@ -523,35 +531,37 @@ defmodule TalibExTest do
                TalibEx.bbands(
                  values: Enum.to_list(1..10),
                  time_period: 2,
-                 np_dev_down: 0.2,
-                 np_dev_up: 1.2,
-                 moving_average_type: :sma
+                 nb_dev_dn: 0.2,
+                 nb_dev_up: 1.2,
+                 ma_type: :sma
                )
     end
   end
 
   describe "beta/1" do
     test "should return a list" do
-      assert {
-               :ok,
-               [
-                 :nan,
-                 :nan,
-                 0.33333333333333304,
-                 0.499999999999998,
-                 0.5999999999999904,
-                 0.6666666666666555,
-                 0.714285714285684,
-                 0.7499999999999327,
-                 0.7777777777776714,
-                 0.7999999999998273
-               ]
-             } =
-               TalibEx.beta(
-                 values0: Enum.to_list(1..10),
-                 values1: Enum.to_list(2..11),
-                 time_period: 2
-               )
+      assert_close(
+        {
+          :ok,
+          [
+            :nan,
+            :nan,
+            0.33333333333333304,
+            0.499999999999998,
+            0.5999999999999904,
+            0.6666666666666555,
+            0.714285714285684,
+            0.7499999999999327,
+            0.7777777777776714,
+            0.7999999999998273
+          ]
+        },
+        TalibEx.beta(
+          values0: Enum.to_list(1..10),
+          values1: Enum.to_list(2..11),
+          time_period: 2
+        )
+      )
     end
   end
 
@@ -600,44 +610,47 @@ defmodule TalibExTest do
 
   describe "cci/1" do
     test "should return a list" do
-      assert {
-               :ok,
-               [
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 :nan,
-                 66.36486226160619,
-                 79.67201076979516,
-                 167.63005780346938,
-                 190.00276166804917,
-                 100.7470743187808,
-                 51.002987622704936,
-                 39.253129641416045,
-                 0.7385524372223731,
-                 59.30207664311655,
-                 20.89975203683933,
-                 -71.24542124541935,
-                 116.89359556227487,
-                 103.97323295692027,
-                 -30.124040165387626,
-                 48.93410852713618,
-                 -29.371584699454605,
-                 -233.01358912870035,
-                 -209.52491219945279,
-                 -30.02660585328783,
-                 35.45695866515125,
-                 72.07778482350487,
-                 92.44334228835154,
-                 132.24743067674902,
-                 128.75654811138537
-               ]
-             } = TalibEx.cci([{:time_period, 10} | @ohlcv])
+      assert_close(
+        {
+          :ok,
+          [
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            :nan,
+            66.36486226160619,
+            79.67201076979516,
+            167.63005780346938,
+            190.00276166804917,
+            100.7470743187808,
+            51.002987622704936,
+            39.253129641416045,
+            0.7385524372223731,
+            59.30207664311655,
+            20.89975203683933,
+            -71.24542124541935,
+            116.89359556227487,
+            103.97323295692027,
+            -30.124040165387626,
+            48.93410852713618,
+            -29.371584699454605,
+            -233.01358912870035,
+            -209.52491219945279,
+            -30.02660585328783,
+            35.45695866515125,
+            72.07778482350487,
+            92.44334228835154,
+            132.24743067674902,
+            128.75654811138537
+          ]
+        },
+        TalibEx.cci([{:time_period, 10} | @ohlcv])
+      )
     end
   end
 
@@ -668,6 +681,35 @@ defmodule TalibExTest do
                 3.0
               ]} ==
                TalibEx.sqrt(values: Enum.to_list(1..9))
+    end
+  end
+
+  test "whole numbers work as deviations" do
+    values = [20, 24, 21, 19, 25, 22]
+
+    assert TalibEx.bbands(values: values, time_period: 5, nb_dev_up: 3, nb_dev_dn: 1) ==
+             TalibEx.bbands(values: values, time_period: 5, nb_dev_up: 3.0, nb_dev_dn: 1.0)
+  end
+
+  test "each moving average type is passed on to TA-Lib" do
+    values = Enum.map(1..40, &(20 + 5 * :math.sin(&1)))
+    types = ~w(sma ema wma dema tema trima kama t3 hma zlema rma vidya alma ssf)a
+
+    results =
+      for type <- types do
+        {:ok, result} = TalibEx.ma(values: values, time_period: 6, ma_type: type)
+        List.last(result)
+      end
+
+    assert length(Enum.uniq(results)) == length(types)
+  end
+
+  # The last digits differ between TA-Lib releases
+  defp assert_close({:ok, expected}, {:ok, actual}) do
+    assert length(expected) == length(actual)
+
+    for {a, b} <- Enum.zip(expected, actual) do
+      if is_atom(a), do: assert(a == b), else: assert_in_delta(a, b, 1.0e-9 * max(abs(a), 1))
     end
   end
 end

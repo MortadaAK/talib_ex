@@ -80,7 +80,8 @@ defmodule TalibEx.Executer do
 
   def load(%__MODULE__{params: params} = token, name, :ma_type, %{default: default}) do
     case Map.get(params, name, default) do
-      value when value in ~w(sma ema wma dema tema trima kama mama t3)a ->
+      value
+      when value in ~w(sma ema wma dema tema trima kama mama t3 hma zlema rma vidya alma ssf)a ->
         %{token | args: [value | token.args]}
 
       _ ->
