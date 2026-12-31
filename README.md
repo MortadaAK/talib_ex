@@ -27,9 +27,31 @@ TalibEx.sma(values: [1.0, 2.0, 3.0, 4.0, 5.0], time_period: 3)
 TalibEx.rsi(values: [44.0, 44.25, 44.5, 43.75, 44.5, 44.25, 43.5], time_period: 5)
 #=> {:ok, [:nan, :nan, :nan, :nan, :nan, 47.37, 30.77]}
 
-TalibEx.bbands(values: [1.0, 2.0, 3.0, 4.0, 5.0], time_period: 3, deviations_up: 2.0, deviations_down: 2.0)
+TalibEx.bbands(values: [1.0, 2.0, 3.0, 4.0, 5.0], time_period: 3, nb_dev_up: 2.0, nb_dev_dn: 2.0)
 #=> {:ok, upper_band, middle_band, lower_band}
 ```
+
+### Many indicators at once
+
+`TalibEx.compute/3` sends the prices to TA-Lib once, however many indicators you ask for:
+
+```elixir
+prices = [high: highs, low: lows, close: closes, volume: volumes]
+
+TalibEx.compute(prices,
+  rsi: :rsi,
+  fast: {:ema, time_period: 10},
+  slow: {:ema, time_period: 50},
+  bands: {:bbands, time_period: 20, nb_dev_up: 2.5},
+  volume_average: {:sma, time_period: 20, values: :volume}
+)
+#=> {:ok, %{rsi: [...], fast: [...], slow: [...], volume_average: [...],
+#=>         bands: %{real_upper_band: [...], real_middle_band: [...], real_lower_band: [...]}}}
+```
+
+- Every function and option works as in the single calls, and unknown options are errors.
+- `return: :last` gives only the latest value of each indicator.
+- Prices can be binaries of 64-bit floats, which are read without copying, and `return: :binary` gives results in the same format.
 
 All 250 TA-Lib functions are supported, including momentum indicators, overlap studies, volatility, volume, candlestick patterns, and math operators.
 
@@ -63,6 +85,7 @@ All C and Elixir source files for the NIF bindings are code-generated from TA-Li
 
 **Hand-written files:**
 - `c_src/util.c`, `c_src/util.h` — shared NIF helpers
+- `c_src/compute.c`, `lib/compute.ex` — `compute/3`, which works for every function through TA-Lib's abstract API
 - `lib/executer.ex` — parameter loading and function dispatch
 - `lib/mix/tasks/talib.ex` — mix task that generates C and Elixir code from `FunctionDef`
 

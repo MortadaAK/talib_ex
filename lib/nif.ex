@@ -11,6 +11,10 @@ defmodule TalibEx.Nif do
     |> :erlang.load_nif(0)
   end
 
+  def nif_compute(_, _, _) do
+    raise "nif_compute/3 not implemented end"
+  end
+
   def nif_ac(_, _, _, _, _) do
     raise "nif_ac/5 not implemented end"
   end

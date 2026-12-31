@@ -316,8 +316,8 @@ out1 = (int *)enif_alloc((inLen) * sizeof(int));
     results = enif_make_tuple3(
       env,
       atoms->atom_ok,
-      populate_output_double(env, atoms, outBegIdx, inLen, out0),
-      populate_output_int(env, atoms, outBegIdx, inLen, out1)
+      populate_output_double(env, atoms, outBegIdx, outNBElement, inLen, out0),
+      populate_output_int(env, atoms, outBegIdx, outNBElement, inLen, out1)
     );
   }
   /* clean up */

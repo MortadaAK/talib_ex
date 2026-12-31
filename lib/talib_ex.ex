@@ -1,9 +1,15 @@
 defmodule TalibEx do
   @moduledoc """
   Interface for talib
+
+  To calculate several indicators for the same prices use `compute/3`: it
+  sends the prices to TA-Lib once instead of once per indicator.
   """
   # Generated File
   alias TalibEx.{Nif, Executer}
+
+  defdelegate compute(prices, indicators), to: TalibEx.Compute
+  defdelegate compute(prices, indicators, opts), to: TalibEx.Compute
 
   @dialyzer {:nowarn_function, ac: 1}
   @spec ac([
