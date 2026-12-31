@@ -109,7 +109,7 @@ out0 = (double *)enif_alloc((inLen) * sizeof(double));
     results = enif_make_tuple2(
       env,
       atoms->atom_ok,
-      populate_output_double(env, atoms, outBegIdx, inLen, out0)
+      populate_output_double(env, atoms, outBegIdx, outNBElement, inLen, out0)
     );
   }
   /* clean up */

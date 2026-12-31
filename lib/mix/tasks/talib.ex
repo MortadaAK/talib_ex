@@ -44,6 +44,10 @@ defmodule Mix.Tasks.Talib do
 
     #include "erl_nif.h"
 
+    /* Hand written, in compute.c */
+    ERL_NIF_TERM
+    ex_compute(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[]);
+
     #{Enum.join(headers, "\n")}
 
     #endif
@@ -428,7 +432,7 @@ defmodule Mix.Tasks.Talib do
       #{name} = (double *)enif_alloc((inLen) * sizeof(double));
 
       """,
-      load: "      populate_output_double(env, atoms, outBegIdx, inLen, #{name})",
+      load: "      populate_output_double(env, atoms, outBegIdx, outNBElement, inLen, #{name})",
       name: name,
       binding: "#{name}[0]",
       destroy: """
@@ -451,7 +455,7 @@ defmodule Mix.Tasks.Talib do
       #{name} = (int *)enif_alloc((inLen) * sizeof(int));
 
       """,
-      load: "      populate_output_int(env, atoms, outBegIdx, inLen, #{name})",
+      load: "      populate_output_int(env, atoms, outBegIdx, outNBElement, inLen, #{name})",
       name: name,
       binding: "#{name}[0]",
       destroy: """
@@ -536,6 +540,7 @@ defmodule Mix.Tasks.Talib do
     }
 
     static ErlNifFunc funcs[] = {
+      {"nif_compute", 3, ex_compute, ERL_NIF_DIRTY_JOB_CPU_BOUND},
       #{Enum.join(bindings, ", \n")}
     };
 
@@ -564,6 +569,10 @@ defmodule Mix.Tasks.Talib do
               |> :erlang.load_nif(0)
             end
 
+            def nif_compute(_, _, _) do
+              raise "nif_compute/3 not implemented end"
+            end
+
             #{Enum.join(nif_functions, "\n")}
           end
       """
@@ -581,9 +590,15 @@ defmodule Mix.Tasks.Talib do
         defmodule TalibEx do
           @moduledoc """
           Interface for talib
+
+          To calculate several indicators for the same prices use `compute/3`: it
+          sends the prices to TA-Lib once instead of once per indicator.
           """
           # Generated File
           alias TalibEx.{Nif, Executer}
+
+          defdelegate compute(prices, indicators), to: TalibEx.Compute
+          defdelegate compute(prices, indicators, opts), to: TalibEx.Compute
 
           #{Enum.join(functions, "\n")}
         end
