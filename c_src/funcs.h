@@ -3,6 +3,10 @@
 
 #include "erl_nif.h"
 
+/* Hand written, in compute.c */
+ERL_NIF_TERM
+ex_compute(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[]);
+
 ERL_NIF_TERM
 ex_ac(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[]);
 

@@ -222,7 +222,7 @@ out0 = (int *)enif_alloc((inLen) * sizeof(int));
     results = enif_make_tuple2(
       env,
       atoms->atom_ok,
-      populate_output_int(env, atoms, outBegIdx, inLen, out0)
+      populate_output_int(env, atoms, outBegIdx, outNBElement, inLen, out0)
     );
   }
   /* clean up */

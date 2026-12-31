@@ -68,6 +68,7 @@ unload(ErlNifEnv *env, void *priv)
 }
 
 static ErlNifFunc funcs[] = {
+  {"nif_compute", 3, ex_compute, ERL_NIF_DIRTY_JOB_CPU_BOUND},
   {"nif_ac", 5, ex_ac, ERL_NIF_DIRTY_JOB_CPU_BOUND}, 
 {"nif_accbands", 4, ex_accbands, ERL_NIF_DIRTY_JOB_CPU_BOUND}, 
 {"nif_acos", 1, ex_acos, ERL_NIF_DIRTY_JOB_CPU_BOUND}, 

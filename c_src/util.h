@@ -40,6 +40,7 @@ populate_output_double(
     ErlNifEnv *env,
     talib_st *atoms,
     int outBegIdx,
+    int outNBElement,
     int inLen,
     const double *outDblValues);
 
@@ -48,6 +49,7 @@ populate_output_int(
     ErlNifEnv *env,
     talib_st *atoms,
     int outBegIdx,
+    int outNBElement,
     int inLen,
     const int *outDblValues);
 

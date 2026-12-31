@@ -1,6 +1,7 @@
 #include "erl_nif.h"
 #include "ta_libc.h"
 #include "util.h"
+#include <math.h>
 #include <stdbool.h>
 
 ERL_NIF_TERM make_atom(ErlNifEnv *env, const char *name)
@@ -70,6 +71,7 @@ populate_output_double(
     ErlNifEnv *env,
     talib_st *atoms,
     int outBegIdx,
+    int outNBElement,
     int inLen,
     const double *outValues)
 {
@@ -78,13 +80,16 @@ populate_output_double(
     int i;
     for (i = 0; i < inLen; i++)
     {
-        if (i < outBegIdx)
+        /* With too little data nothing is calculated and outBegIdx is 0 */
+        if (i < outBegIdx || i - outBegIdx >= outNBElement)
         {
             outTerms[i] = atoms->atom_nan;
         }
         else
         {
-            outTerms[i] = enif_make_double(env, outValues[i - outBegIdx]);
+            /* Erlang has no NaN or infinity, and raises on them */
+            double value = outValues[i - outBegIdx];
+            outTerms[i] = isfinite(value) ? enif_make_double(env, value) : atoms->atom_nan;
         }
     }
     result = enif_make_list_from_array(env, outTerms, inLen);
@@ -97,6 +102,7 @@ populate_output_int(
     ErlNifEnv *env,
     talib_st *atoms,
     int outBegIdx,
+    int outNBElement,
     int inLen,
     const int *outValues)
 {
@@ -105,7 +111,8 @@ populate_output_int(
     int i;
     for (i = 0; i < inLen; i++)
     {
-        if (i < outBegIdx)
+        /* With too little data nothing is calculated and outBegIdx is 0 */
+        if (i < outBegIdx || i - outBegIdx >= outNBElement)
         {
             outTerms[i] = atoms->atom_nan;
         }
