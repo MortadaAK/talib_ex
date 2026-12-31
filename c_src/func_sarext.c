@@ -94,7 +94,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "start_value should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[2], &input2);
+  get_number(env, argv[2], &input2);
 
   if (!enif_is_number(env, argv[3]))
   {
@@ -113,7 +113,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "offset_on_reverse should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[3], &input3);
+  get_number(env, argv[3], &input3);
 
   if (!enif_is_number(env, argv[4]))
   {
@@ -133,7 +133,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_init_long should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[4], &input4);
+  get_number(env, argv[4], &input4);
 
   if (!enif_is_number(env, argv[5]))
   {
@@ -154,7 +154,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_long should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[5], &input5);
+  get_number(env, argv[5], &input5);
 
   if (!enif_is_number(env, argv[6]))
   {
@@ -176,7 +176,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_max_long should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[6], &input6);
+  get_number(env, argv[6], &input6);
 
   if (!enif_is_number(env, argv[7]))
   {
@@ -199,7 +199,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_init_short should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[7], &input7);
+  get_number(env, argv[7], &input7);
 
   if (!enif_is_number(env, argv[8]))
   {
@@ -223,7 +223,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_short should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[8], &input8);
+  get_number(env, argv[8], &input8);
 
   if (!enif_is_number(env, argv[9]))
   {
@@ -248,7 +248,7 @@ ex_sarext(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "acceleration_max_short should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[9], &input9);
+  get_number(env, argv[9], &input9);
 
 out0 = (double *)enif_alloc((inLen) * sizeof(double));
 

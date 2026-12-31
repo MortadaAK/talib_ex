@@ -19,8 +19,17 @@ typedef struct
     ERL_NIF_TERM atom_kama;
     ERL_NIF_TERM atom_mama;
     ERL_NIF_TERM atom_t3;
+    ERL_NIF_TERM atom_hma;
+    ERL_NIF_TERM atom_zlema;
+    ERL_NIF_TERM atom_rma;
+    ERL_NIF_TERM atom_vidya;
+    ERL_NIF_TERM atom_alma;
+    ERL_NIF_TERM atom_ssf;
 
 } talib_st;
+
+/* Reads a float or an integer; enif_get_double alone rejects integers */
+int get_number(ErlNifEnv *env, ERL_NIF_TERM term, double *value);
 
 ERL_NIF_TERM make_atom(ErlNifEnv *env, const char *name);
 double *

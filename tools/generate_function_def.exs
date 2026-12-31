@@ -39,7 +39,7 @@ defmodule Generator do
   end
 
   defp build_entry(func) do
-    name = ta_name_to_snake(func["name"], func["camel_case_name"])
+    name = String.downcase(func["name"])
     target = "TA_#{func["name"]}"
     doc = func["hint"]
     inputs = build_inputs(func["inputs"], func["opt_inputs"])
@@ -219,11 +219,13 @@ defmodule Generator do
   defp ma_type_default(6), do: :kama
   defp ma_type_default(7), do: :mama
   defp ma_type_default(8), do: :t3
+  defp ma_type_default(9), do: :hma
+  defp ma_type_default(12), do: :zlema
+  defp ma_type_default(13), do: :rma
+  defp ma_type_default(14), do: :vidya
+  defp ma_type_default(15), do: :alma
+  defp ma_type_default(16), do: :ssf
   defp ma_type_default(_), do: :sma
-
-  defp ta_name_to_snake(name, _camel) do
-    String.downcase(name)
-  end
 
   defp to_snake_case(str) do
     str

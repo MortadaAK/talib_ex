@@ -79,7 +79,6 @@ static void print_func(const TA_FuncInfo *funcInfo, void *opaqueData) {
 
     printf("  {\n");
     printf("    \"name\": "); print_escaped(funcInfo->name); printf(",\n");
-    printf("    \"camel_case_name\": "); print_escaped(funcInfo->camelCaseName); printf(",\n");
     printf("    \"group\": "); print_escaped(funcInfo->group); printf(",\n");
     printf("    \"hint\": "); print_escaped(funcInfo->hint); printf(",\n");
     printf("    \"flags\": %d,\n", funcInfo->flags);

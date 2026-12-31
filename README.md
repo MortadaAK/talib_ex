@@ -11,7 +11,7 @@ Add `talib_ex_nif` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:talib_ex_nif, "~> 0.6.4"}
+    {:talib_ex_nif, "~> 0.8.4"}
   ]
 end
 ```
@@ -31,7 +31,7 @@ TalibEx.bbands(values: [1.0, 2.0, 3.0, 4.0, 5.0], time_period: 3, deviations_up:
 #=> {:ok, upper_band, middle_band, lower_band}
 ```
 
-All 161 TA-Lib functions are supported, including momentum indicators, overlap studies, volatility, volume, candlestick patterns, and math operators.
+All 250 TA-Lib functions are supported, including momentum indicators, overlap studies, volatility, volume, candlestick patterns, and math operators.
 
 ## Building from source
 
@@ -47,9 +47,9 @@ brew install ta-lib
 
 ```sh
 sudo apt-get install gcc build-essential wget
-wget https://github.com/TA-Lib/ta-lib/releases/download/v0.6.4/ta-lib-0.6.4-src.tar.gz
-tar xzf ta-lib-0.6.4-src.tar.gz
-cd ta-lib-0.6.4
+wget https://github.com/TA-Lib/ta-lib/releases/download/v0.8.4/ta-lib-0.8.4-src.tar.gz
+tar xzf ta-lib-0.8.4-src.tar.gz
+cd ta-lib-0.8.4
 ./configure --prefix=/usr
 make
 sudo make install

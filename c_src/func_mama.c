@@ -58,7 +58,7 @@ ex_mama(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "fast_limit should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[1], &input1);
+  get_number(env, argv[1], &input1);
 
   if (!enif_is_number(env, argv[2]))
   {
@@ -71,7 +71,7 @@ ex_mama(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "slow_limit should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[2], &input2);
+  get_number(env, argv[2], &input2);
 
 out0 = (double *)enif_alloc((inLen) * sizeof(double));
 

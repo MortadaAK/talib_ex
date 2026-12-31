@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  TA_LIB_VERSION: "0.6.4"
+  TA_LIB_VERSION: "0.8.4"
   MIX_ENV: prod
 
 jobs:

@@ -1,7 +1,7 @@
 defmodule TalibEx.MixProject do
   use Mix.Project
 
-  @version "0.6.4"
+  @version "0.8.4"
   @github_url "https://github.com/MortadaAK/talib_ex"
 
   def project do

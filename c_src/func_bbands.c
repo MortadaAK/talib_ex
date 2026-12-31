@@ -74,7 +74,7 @@ ex_bbands(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "nb_dev_up should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[2], &input2);
+  get_number(env, argv[2], &input2);
 
   if (!enif_is_number(env, argv[3]))
   {
@@ -88,7 +88,7 @@ ex_bbands(ErlNifEnv *env, int argc, const ERL_NIF_TERM argv[])
 
     return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "nb_dev_dn should be an double", ERL_NIF_LATIN1));
   }
-  enif_get_double(env, argv[3], &input3);
+  get_number(env, argv[3], &input3);
 
   load_moving_average_type(argv[4], atoms, &input4);
 

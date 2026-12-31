@@ -338,7 +338,7 @@ defmodule Mix.Tasks.Talib do
           #{destroy_inputs(prev_vars)}
           return enif_make_tuple2(env, atoms->atom_error, enif_make_string(env, "#{input_name} should be an double", ERL_NIF_LATIN1));
         }
-        enif_get_double(env, argv[#{pos}], &#{name});
+        get_number(env, argv[#{pos}], &#{name});
       """,
       destroy: destroy,
       name: name
@@ -475,6 +475,17 @@ defmodule Mix.Tasks.Talib do
     static int
     load(ErlNifEnv *env, void **priv, ERL_NIF_TERM info)
     {
+         /* TA_Initialize must run exactly once per process, also across code reloads */
+         static bool initialized = false;
+         if (!initialized)
+         {
+              if (TA_Initialize() != TA_SUCCESS)
+              {
+                   return 1;
+              }
+              initialized = true;
+         }
+
          talib_st *st = enif_alloc(sizeof(talib_st));
          if (st == NULL)
          {
@@ -493,6 +504,12 @@ defmodule Mix.Tasks.Talib do
          st->atom_kama = make_atom(env, "kama");
          st->atom_mama = make_atom(env, "mama");
          st->atom_t3 = make_atom(env, "t3");
+         st->atom_hma = make_atom(env, "hma");
+         st->atom_zlema = make_atom(env, "zlema");
+         st->atom_rma = make_atom(env, "rma");
+         st->atom_vidya = make_atom(env, "vidya");
+         st->atom_alma = make_atom(env, "alma");
+         st->atom_ssf = make_atom(env, "ssf");
 
          *priv = (void *)st;
 
